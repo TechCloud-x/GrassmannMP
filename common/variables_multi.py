@@ -1,0 +1,44 @@
+
+import numpy as np
+
+
+K_FOLLOWERS = 3
+
+
+MC_MULTI = 10
+
+
+
+GAMMA_0_LIST = np.array([1.0, 0.6, 1.4])
+GAMMA_1_LIST = np.array([-1.0, -1.5, -0.5])
+SIGMA_DEMAND_LIST_NPG = np.array([0.3, 0.2, 0.4])
+
+
+
+THETA_1_S1_LIST = np.array([4.0, 3.5, 4.5])
+THETA_2_S1_LIST = np.array([1.0, 1.2, 0.8])
+ALPHA_1_S1_LIST = np.array([2.0, 1.5, 2.5])
+ALPHA_2_S1_LIST = np.array([2.0, 1.5, 2.5])
+LAMBDA_S1_LIST  = np.array([0.9, 1.0, 0.8])
+
+
+
+THETA_A_LIST = [
+    np.array([-0.59865848, -0.95071431,  0.15601864, -0.73199394,  0.37454012]),
+    np.array([ 0.43147209, -0.21342147,  0.79354817, -0.13207856,  0.05014621]),
+    np.array([-0.18094367,  0.82037105, -0.34518229,  0.51043297, -0.92118534]),
+]
+THETA_B_LIST = [
+    np.array([-0.86617615,  0.70807258, -0.15599452,  0.60111501, -0.05808361]),
+    np.array([-0.69294092,  0.56645806, -0.12479562,  0.48089201, -0.04646689]),
+    np.array([-1.12602900,  0.92049435, -0.20279288,  0.78144951, -0.07550869]),
+]
+
+
+
+GRASSMANN_K_DIM_NPG    = 2
+GRASSMANN_K_DIM_STACK1 = 2
+GRASSMANN_K_DIM_STACKN = 3
+
+
+C_GRASSMANN = 1.0
