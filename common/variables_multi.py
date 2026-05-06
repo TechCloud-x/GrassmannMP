@@ -5,7 +5,7 @@ import numpy as np
 K_FOLLOWERS = 3
 
 
-MC_MULTI = 10
+MC_MULTI = 1000
 
 
 
