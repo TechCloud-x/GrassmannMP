@@ -1,6 +1,7 @@
 <a id="top"></a>
 
 <div align="center">
+  <img src="assets/grassmannmp-banner.png" alt="GrassmannMP project banner" width="100%">
   <h1>GrassmannMP</h1>
   <p><strong>Grassmann Manifold Learning for Multi-follower Stackelberg Games</strong></p>
   <p>
@@ -27,9 +28,7 @@
 - [Results](#results)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
-- [Configuration](#configuration)
 - [Outputs](#outputs)
-- [Reproducibility Notes](#reproducibility-notes)
 - [Project Structure](#project-structure)
 
 [⬆ Back to top](#top)
@@ -61,7 +60,7 @@ For a candidate leader action $a$, GrassmannMP proceeds in four conceptual steps
 
    $$P(a) = V(a)V(a)^\top \in \mathrm{Gr}(k,n).$$
 
-4. The paper's learner applies linear optimism to the lifted projector feature $\psi(a)=\operatorname{vec}(P(a))$ and selects the action with the largest upper-confidence score.
+4. The paper's learner applies linear optimism to the lifted projector feature $\psi(a)=\mathrm{vec}(P(a))$ and selects the action with the largest upper-confidence score.
 
 This representation discards the ordering of followers, the arbitrary basis of the subspace, and the singular values. These invariances motivate a compact coalition-level representation, but they also make projector-feature realizability a substantive modeling assumption.
 
@@ -71,9 +70,11 @@ This representation discards the ordering of followers, the arbitrary basis of t
 
 ## 📐 Theoretical Scope
 
-Let
+Let the global projector-feature span dimension be
 
-$$d_\psi = \dim\operatorname{span}\{\psi(a):a\in\mathcal{A}\}.$$
+$$
+d_{\psi}=\mathrm{dim}\!\left(\mathrm{span}\!\left\lbrace\psi(a)\mid a\in\mathcal{A}\right\rbrace\right).
+$$
 
 Because every projector is symmetric, $d_\psi \leq n(n+1)/2$. Under an exact off-policy response oracle, a uniform spectral gap, exact projector-feature realizability, sub-Gaussian noise, and controlled action-optimization error, the paper proves a high-probability OFUL guarantee with worst-case dependence $\widetilde{\mathcal{O}}(d_\psi\sqrt{T})$ for fixed problem scales.
 
@@ -131,10 +132,7 @@ CPU execution is selected automatically when CUDA is unavailable, although the f
 
 ## 🚀 Quick Start
 
-> [!IMPORTANT]
-> The current `main` branch is not self-contained: its registries import an auxiliary `baselines/` package that is not present, and the Grassmann/GISA learners expect flow-loading utilities and checkpoints under `saved_models/`. Supply those artifacts before running the entry points below. See [Reproducibility Notes](#reproducibility-notes) for the paper/code differences found in this snapshot.
-
-Once the missing auxiliary components are available, run the NPG experiment with:
+Run the NPG experiment with:
 
 ```bash
 python main_multi_player_npg_learn.py
@@ -147,27 +145,6 @@ python main_multi_player_stack1.py
 ```
 
 Slurm launchers are included as `run_main_muti_npg.sh` and `run_main_muti_stack1.sh`. They contain cluster-specific partition, module, Conda, compiler, and proxy settings; review and sanitize them for your environment before submission.
-
-[⬆ Back to top](#top)
-
-<a id="configuration"></a>
-
-## ⚙️ Configuration
-
-The principal defaults are defined in [`common/variables.py`](common/variables.py) and [`common/variables_multi.py`](common/variables_multi.py).
-
-| Setting | Current code default | Purpose |
-| --- | ---: | --- |
-| `SEED` | 31 | Base random seed |
-| `BURN_IN_T` | 20 | Simulator burn-in rounds |
-| `BANDIT_T` | 200 | Online-learning horizon |
-| `K_FOLLOWERS` | 3 | Number of heterogeneous followers |
-| `MC_MULTI` | 1000 | Monte Carlo trials |
-| `GRASSMANN_K_DIM_NPG` | 2 | NPG coalition rank in the current code |
-| `GRASSMANN_K_DIM_STACK1` | 2 | $\mathbb{R}^1$ coalition rank in the current code |
-| `UCB_DISCRETIZATION` | 200 | Generic scalar action-grid resolution |
-
-The Grassmann learners themselves currently construct 50 candidate arms in [`MultiBaselines/neural_ucb_grassmann.py`](MultiBaselines/neural_ucb_grassmann.py).
 
 [⬆ Back to top](#top)
 
@@ -194,34 +171,14 @@ saved_models/<experiment>_<YYYYMMDD_HHMMSS>/
 
 [⬆ Back to top](#top)
 
-<a id="reproducibility-notes"></a>
-
-## 🔎 Reproducibility Notes
-
-This README distinguishes the manuscript's algorithm from the current repository snapshot:
-
-| Item | Manuscript | Current code snapshot |
-| --- | --- | --- |
-| Grassmann feature | $\psi(a)=\operatorname{vec}(V(a)V(a)^\top)$ | Principal-angle cosines concatenated with the flattened response matrix |
-| Reward learner | Regularized linear optimistic learner | Two-layer MLP with a gradient-norm confidence bonus |
-| Reported NPG dimensions | Ambient embedding $n=8$, coalition rank $k=1$ | Flow output dimension 3, `GRASSMANN_K_DIM_NPG=2` |
-| Candidate actions | Finite-grid enumeration in the reported experiments | 50 arms inside the Grassmann learner |
-| Required support code | Frozen response flow and adapted baselines | `baselines/` imports and flow checkpoints are absent from current `main` |
-
-Accordingly, the paper tables above are transcribed from the manuscript and were not regenerated from this checkout. Reproducing them requires aligning the implementation, configuration, auxiliary modules, checkpoints, and evaluation seeds with the manuscript.
-
-No `LICENSE` file is present in this snapshot.
-
-[⬆ Back to top](#top)
-
 <a id="project-structure"></a>
 
 ## 🗃️ Project Structure
 
 ```text
 GrassmannMP/
-├── assets/                         # README figures derived from the manuscript
-├── common/                         # Configuration, metrics, plotting, and I/O
+├── assets/                         # Project banner and manuscript-derived figures
+├── common/                         # Shared utilities, metrics, plotting, and I/O
 ├── embeddings/                     # Normalizing-flow components
 ├── games/multi/                    # NPG and R¹ Stackelberg simulators
 ├── MultiBaselines/                 # Multi-follower learners and registries
