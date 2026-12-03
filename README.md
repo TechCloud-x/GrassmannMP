@@ -4,6 +4,7 @@
   <img src="assets/grassmannmp-banner.png" alt="GrassmannMP project banner" width="100%">
   <h1>GrassmannMP</h1>
   <p><strong>Grassmann Manifold Learning for Multi-follower Stackelberg Games</strong></p>
+  <p><strong>🎉 We are thrilled to announce that GrassmannMP has been accepted to AAAI'27!</strong></p>
   <p>
     <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white">
     <img alt="PyTorch 2.6" src="https://img.shields.io/badge/PyTorch-2.6-EE4C2C?logo=pytorch&logoColor=white">
