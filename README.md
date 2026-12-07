@@ -31,6 +31,7 @@
 - [Quick Start](#quick-start)
 - [Outputs](#outputs)
 - [Project Structure](#project-structure)
+- [Citation](#citation)
 
 [⬆ Back to top](#top)
 
@@ -189,6 +190,25 @@ GrassmannMP/
 ├── run_main_muti_npg.sh            # Cluster-specific NPG launcher
 ├── run_main_muti_stack1.sh         # Cluster-specific R¹ launcher
 └── requirements.txt                # Pinned Python environment
+```
+
+[⬆ Back to top](#top)
+
+<a id="citation"></a>
+
+## 📚 Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{li2026grassmannmp,
+  title={{GrassmannMP}: Grassmann Manifold Learning for Multi-follower Stackelberg Games},
+  author={Li, Qixiu and Li, Xiaoyong and Zhu, Xiang and He, Zhongzhi and Zhang, Yuehua},
+  journal={arXiv preprint arXiv:2612.05186},
+  eprint={2612.05186},
+  archivePrefix={arXiv},
+  year={2026}
+}
 ```
 
 [⬆ Back to top](#top)
