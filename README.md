@@ -200,6 +200,15 @@ GrassmannMP/
 
 If you find this work useful, please cite:
 
-> Li Q, Li X, Zhu X, et al. GrassmannMP: Grassmann Manifold Learning for Multi-follower Stackelberg Games[J]. arXiv preprint arXiv:2612.05186, 2026.
+```bibtex
+@article{li2026grassmannmp,
+  title={{GrassmannMP}: Grassmann Manifold Learning for Multi-follower Stackelberg Games},
+  author={Li, Qixiu and Li, Xiaoyong and Zhu, Xiang and He, Zhongzhi and Zhang, Yuehua},
+  journal={arXiv preprint arXiv:2612.05186},
+  eprint={2612.05186},
+  archivePrefix={arXiv},
+  year={2026}
+}
+```
 
 [⬆ Back to top](#top)
